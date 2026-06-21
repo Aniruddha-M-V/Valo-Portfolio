@@ -1,0 +1,456 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --val-red: #FF4655;
+  --val-red-dim: rgba(255, 70, 85, 0.15);
+  --val-red-glow: rgba(255, 70, 85, 0.35);
+  --val-dark: #0F1923;
+  --val-dark-2: #131f2b;
+  --val-dark-3: #1a2634;
+  --val-dark-4: #0d1520;
+  --val-cream: #ECE8E1;
+  --val-cream-dim: rgba(236, 232, 225, 0.6);
+  --val-border: rgba(236, 232, 225, 0.08);
+  --val-border-bright: rgba(236, 232, 225, 0.18);
+  --font-display: 'Rajdhani', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --navbar-h: 64px;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  /* Keeps browser-native anchor links from hiding under navbar */
+  scroll-padding-top: var(--navbar-h);
+}
+
+body {
+  background-color: var(--val-dark);
+  color: var(--val-cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--val-dark-4); }
+::-webkit-scrollbar-thumb { background: var(--val-red); border-radius: 2px; }
+
+/* ============================================================
+   TACTICAL SCAN LINE OVERLAY
+   ============================================================ */
+.scan-lines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.font-display { font-family: var(--font-display); }
+.font-mono    { font-family: var(--font-mono); }
+
+.heading-xl {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.heading-lg {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.heading-sm {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+/* ============================================================
+   TACTICAL UI ELEMENTS
+   ============================================================ */
+.tactical-border { position: relative; }
+.tactical-border::before,
+.tactical-border::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--val-red);
+  border-style: solid;
+  transition: all 0.3s ease;
+}
+.tactical-border::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.tactical-border::after  { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+.bracket-full { position: relative; }
+.bracket-full::before,
+.bracket-full::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--val-red);
+  border-style: solid;
+  opacity: 0.7;
+}
+.bracket-full::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.bracket-full::after  { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+.accent-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.accent-bar::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--val-red);
+  flex-shrink: 0;
+}
+
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--val-red) 0%, transparent 60%);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: var(--val-red);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--val-red);
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.btn-primary:hover {
+  background: transparent;
+  color: var(--val-red);
+  box-shadow: 0 0 20px var(--val-red-glow);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: transparent;
+  color: var(--val-cream);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--val-border-bright);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.btn-outline:hover {
+  border-color: var(--val-cream);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.val-card {
+  background: var(--val-dark-2);
+  border: 1px solid var(--val-border);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.val-card:hover {
+  border-color: rgba(255, 70, 85, 0.4);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(255, 70, 85, 0.1);
+  transform: translateY(-4px);
+}
+
+/* ============================================================
+   SKILL CHIP
+   ============================================================ */
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  background: rgba(255, 70, 85, 0.08);
+  border: 1px solid rgba(255, 70, 85, 0.2);
+  color: var(--val-cream-dim);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.skill-chip:hover {
+  background: rgba(255, 70, 85, 0.15);
+  border-color: rgba(255, 70, 85, 0.45);
+  color: var(--val-cream);
+}
+
+/* ============================================================
+   FORM ELEMENTS
+   ============================================================ */
+.val-input {
+  width: 100%;
+  background: var(--val-dark-3);
+  border: 1px solid var(--val-border-bright);
+  color: var(--val-cream);
+  padding: 0.85rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.val-input::placeholder {
+  color: rgba(236, 232, 225, 0.3);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+}
+.val-input:focus {
+  border-color: var(--val-red);
+  box-shadow: 0 0 0 2px var(--val-red-dim);
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+.loading-bar-track {
+  width: 240px;
+  height: 2px;
+  background: rgba(236, 232, 225, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+.loading-bar-fill {
+  height: 100%;
+  background: var(--val-red);
+  box-shadow: 0 0 8px var(--val-red-glow);
+}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--val-red);
+  border: 2px solid var(--val-dark);
+  box-shadow: 0 0 0 2px var(--val-red);
+  flex-shrink: 0;
+}
+.timeline-dot.current {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 2px var(--val-red), 0 0 0 4px var(--val-red-dim); }
+  50%       { box-shadow: 0 0 0 2px var(--val-red), 0 0 0 8px transparent; }
+}
+
+/* ============================================================
+   GLITCH — subtle, occasional
+   ============================================================ */
+@keyframes glitch-slight {
+  0%, 95%, 100% { clip-path: none; transform: none; }
+  96%           { clip-path: inset(10% 0 80% 0); transform: translate(-1px, 0); }
+  97%           { clip-path: inset(60% 0 20% 0); transform: translate(1px, 0); }
+  98%           { clip-path: none; transform: none; }
+}
+
+/* ============================================================
+   SECTIONS — global scroll offset for fixed navbar
+   ============================================================ */
+section {
+  position: relative;
+  scroll-margin-top: var(--navbar-h);
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   NAV LINK — active underline matches text width only
+   ============================================================ */
+.nav-link {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: var(--val-cream-dim);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  /* underline tracks text, not full element width */
+  display: inline-block;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  /* width 0 by default; grows to text width (not 100% of padded box) */
+  width: 0;
+  height: 2px;
+  background: var(--val-red);
+  transition: width 0.25s ease;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: #fff;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ============================================================
+   MISC UTILITIES
+   ============================================================ */
+.text-red   { color: var(--val-red); }
+.text-cream { color: var(--val-cream); }
+.text-dim   { color: var(--val-cream-dim); }
+.bg-dark    { background-color: var(--val-dark); }
+.bg-dark-2  { background-color: var(--val-dark-2); }
+.border-red { border-color: var(--val-red); }
+
+.tag-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--val-red-dim);
+  color: var(--val-red);
+  border: 1px solid rgba(255,70,85,0.3);
+}
+
+/* Project image container */
+.project-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: var(--val-dark-3);
+}
+.project-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+}
+.project-img-wrap:hover img {
+  transform: scale(1.04);
+}
+
+/* ============================================================
+   THREE.JS CANVAS WRAPPER
+   ============================================================ */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ============================================================
+   MOBILE — prevent hero name overflow on tiny screens
+   ============================================================ */
+@media (max-width: 480px) {
+  .hero-name {
+    white-space: normal !important;
+    font-size: clamp(2rem, 13vw, 3rem) !important;
+  }
+  .hero-status {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+  .hero-status .sep {
+    display: none;
+  }
+}
+
+/* ============================================================
+   MOBILE MENU — nav items: no padding-bottom bleed
+   ============================================================ */
+.mobile-nav-item {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  color: rgba(236, 232, 225, 0.75);
+  text-decoration: none;
+  padding: 0.6rem 0;
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+.mobile-nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--val-red);
+  transition: width 0.25s ease;
+}
+.mobile-nav-item.active,
+.mobile-nav-item:hover {
+  color: #fff;
+}
+.mobile-nav-item.active::after,
+.mobile-nav-item:hover::after {
+  width: 100%;
+}
